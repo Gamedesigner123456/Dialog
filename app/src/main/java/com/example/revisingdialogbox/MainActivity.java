@@ -30,9 +30,15 @@ public class MainActivity extends AppCompatActivity {
 
                 AlertDialog.Builder builder = new AlertDialog.Builder(MainActivity.this);
 
-                String []fruits = {"Apple","Banana","Organe","Mango"};
+                String []fruits = {"Apple","Banana","Orange","Mango"};
 
+                builder.setTitle("Fruits");
 
+                builder.setItems(fruits,(dialog,which)->{
+
+                    Toast.makeText(MainActivity.this, "You have selected: "+fruits[which], Toast.LENGTH_SHORT).show();
+                });
+                builder.show();
             }
         });
         
