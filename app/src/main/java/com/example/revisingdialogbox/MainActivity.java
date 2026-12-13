@@ -29,18 +29,10 @@ public class MainActivity extends AppCompatActivity {
             public void onClick(View v) {
 
                 AlertDialog.Builder builder = new AlertDialog.Builder(MainActivity.this);
-                
-                builder.setTitle("Exit");
-                builder.setMessage("Do you want to exit app");
-                
-                builder.setPositiveButton("Yes",(dialog,which)->{
-                    Toast.makeText(MainActivity.this, "Exiting", Toast.LENGTH_SHORT).show();
-                });
-                
-                builder.setNegativeButton("No",(dialog,which)->{
-                    Toast.makeText(MainActivity.this, "Cancel", Toast.LENGTH_SHORT).show();
-                });
-                builder.show();
+
+                String []fruits = {"Apple","Banana","Organe","Mango"};
+
+
             }
         });
         
