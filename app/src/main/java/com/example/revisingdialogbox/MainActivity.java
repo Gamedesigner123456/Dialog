@@ -21,27 +21,46 @@ public class MainActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_main);
-        
+
         btn1 = findViewById(R.id.btn1);
-        
+
         btn1.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
 
                 AlertDialog.Builder builder = new AlertDialog.Builder(MainActivity.this);
 
-                String []fruits = {"Apple","Banana","Orange","Mango"};
+                String[] fruits = {"Apple", "Banana", "Orange", "Mango"};
 
                 builder.setTitle("Fruits");
 
-                builder.setItems(fruits,(dialog,which)->{
+                builder.setItems(fruits, (dialog, which) -> {
 
-                    Toast.makeText(MainActivity.this, "You have selected: "+fruits[which], Toast.LENGTH_SHORT).show();
+                    switch (which) {
+                        case 0:
+                            Toast.makeText(MainActivity.this, "Red", Toast.LENGTH_SHORT).show();
+                            break;
+
+                        case 1:
+                            Toast.makeText(MainActivity.this, "yellow", Toast.LENGTH_SHORT).show();
+                            break;
+
+                        case 2:
+                            Toast.makeText(MainActivity.this, "Orange", Toast.LENGTH_SHORT).show();
+                            break;
+
+                        case 3:
+                            Toast.makeText(MainActivity.this, "Combination of yellow,red and slightly orange", Toast.LENGTH_SHORT).show();
+                            break;
+
+                        default:
+                            Toast.makeText(MainActivity.this, "No color", Toast.LENGTH_SHORT).show();
+                            break;
+                    }
                 });
                 builder.show();
             }
         });
-        
+    }}
 
-    }
-}
+
