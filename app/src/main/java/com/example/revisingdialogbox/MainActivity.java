@@ -39,27 +39,7 @@ public class MainActivity extends AppCompatActivity {
 
                 builder.setItems(fruits, (dialog, which) -> {
 
-                    switch (which) {
-                        case 0:
-                            Toast.makeText(MainActivity.this, "Red", Toast.LENGTH_SHORT).show();
-                            break;
-
-                        case 1:
-                            Toast.makeText(MainActivity.this, "yellow", Toast.LENGTH_SHORT).show();
-                            break;
-
-                        case 2:
-                            Toast.makeText(MainActivity.this, "Orange", Toast.LENGTH_SHORT).show();
-                            break;
-
-                        case 3:
-                            Toast.makeText(MainActivity.this, "Combination of yellow,red and slightly orange", Toast.LENGTH_SHORT).show();
-                            break;
-
-                        default:
-                            Toast.makeText(MainActivity.this, "No color", Toast.LENGTH_SHORT).show();
-                            break;
-                    }
+                    txt1.setText(fruits[which]);
                 });
                 builder.show();
             }
