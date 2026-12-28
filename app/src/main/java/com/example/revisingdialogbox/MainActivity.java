@@ -34,16 +34,25 @@ public class MainActivity extends AppCompatActivity {
                 AlertDialog.Builder builder = new AlertDialog.Builder(MainActivity.this);
 
                 String[] fruits = {"Apple", "Banana", "Orange", "Mango"};
-                final int [] selectedFruit = {0};
+                 boolean []checked ={false,false,false,false};
 
                 builder.setTitle("Fruits");
 
-                builder.setSingleChoiceItems(fruits,0,(dialog,which)->{
-                   selectedFruit[0]=which;
-
-                });
+                builder.setMultiChoiceItems(fruits,checked,((dialog, which, isChecked) -> {
+                    checked[which] = isChecked;
+                }));
                 builder.setPositiveButton("OK", (dialog, which) -> {
-                    txt1.setText(fruits[selectedFruit[0]]);
+
+                    String fruit="";
+
+                    for(int i=0;i<fruits.length;i++)
+                    {
+                        if(checked[i])
+                        {
+                            fruit += fruits[i] +" ";
+                        }
+                    }
+                    txt1.setText(fruit);
                     dialog.dismiss();
                 });
                 builder.show();
