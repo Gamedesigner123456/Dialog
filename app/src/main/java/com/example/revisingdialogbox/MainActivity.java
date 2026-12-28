@@ -37,10 +37,7 @@ public class MainActivity extends AppCompatActivity {
 
                 builder.setTitle("Fruits");
 
-                builder.setItems(fruits, (dialog, which) -> {
-
-                    txt1.setText(fruits[which]);
-                });
+                builder.setSingleChoiceItems(fruits,0,(dialog,which)->{});
                 builder.show();
             }
         });
