@@ -40,6 +40,9 @@ public class MainActivity extends AppCompatActivity {
                 builder.setSingleChoiceItems(fruits,0,(dialog,which)->{
                     txt1.setText(fruits[which]);
                 });
+                builder.setPositiveButton("OK", (dialog, which) -> {
+                    dialog.dismiss();
+                });
                 builder.show();
             }
         });
