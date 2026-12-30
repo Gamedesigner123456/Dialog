@@ -52,8 +52,18 @@ public class MainActivity extends AppCompatActivity {
                             fruit += fruits[i] +" ";
                         }
                     }
-                    txt1.setText(fruit);
-                    dialog.dismiss();
+                    if(fruit.isEmpty())
+                    {
+                        txt1.setText("Nothing Selected");
+                    }
+                    else {
+                        txt1.setText(fruit);
+                        dialog.dismiss();
+                    }
+                });
+
+                builder.setNegativeButton("Cancel",(dialog,which)->{
+                   dialog.dismiss();
                 });
                 builder.show();
             }
